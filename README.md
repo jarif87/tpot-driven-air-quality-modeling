@@ -2,6 +2,8 @@
 
 This project is a FastAPI web application that predicts the Air Quality Index (PM) based on environmental features using a machine learning model trained with TPOT (Tree-based Pipeline Optimization Tool). The app provides a user-friendly web interface and an API endpoint for predicting PM values from input features: Average Annual Minimum Temperature (`Tm`), Average Annual Temperature (`T`), Sea Level Pressure (`SLP`), Visibility (`VV`), and Average Annual Maximum Temperature (`TM`).
 
+![](images/image.png)
+
 ## Project Overview
 
 The application uses a `TPOTRegressor` model trained on a dataset of environmental variables to predict the Air Quality Index (PM). The model was optimized using Repeated K-Fold cross-validation and saved using Python's `pickle` module. The web interface is designed with a modern, responsive, and eye-catching blue-green theme, reflecting environmental concerns.
