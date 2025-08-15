@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Index Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Air Quality Index (PM) Prediction</h1>
+        <p>Enter environmental data to predict the Air Quality Index.</p>
+        <form action="/predict" method="post" class="input-form">
+            <div class="form-group">
+                <label for="Tm">Min Temperature (°C):</label>
+                <input type="number" step="any" name="Tm" id="Tm" required placeholder="e.g., 4.8">
+            </div>
+            <div class="form-group">
+                <label for="T">Avg Temperature (°C):</label>
+                <input type="number" step="any" name="T" id="T" required placeholder="e.g., 7.4">
+            </div>
+            <div class="form-group">
+                <label for="SLP">Sea Level Pressure (hPa):</label>
+                <input type="number" step="any" name="SLP" id="SLP" required placeholder="e.g., 1017.6">
+            </div>
+            <div class="form-group">
+                <label for="VV">Visibility (km):</label>
+                <input type="number" step="any" name="VV" id="VV" required placeholder="e.g., 0.5">
+            </div>
+            <div class="form-group">
+                <label for="TM">Max Temperature (°C):</label>
+                <input type="number" step="any" name="TM" id="TM" required placeholder="e.g., 9.8">
+            </div>
+            <button type="submit">Predict AQI</button>
+        </form>
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Predicted Air Quality Index (PM): {{ prediction }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
